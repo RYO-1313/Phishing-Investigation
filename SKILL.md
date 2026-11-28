@@ -181,6 +181,30 @@ Better:
 - Don't re-summarize the whole report in chat.
 - Offer one next step at most (like "want a LinkedIn post version?"). Don't offer a list.
 
+## Step 7: Clean up the original notes (optional)
+
+After the report is written and saved, ask the user:
+
+> Want me to delete the original `note` file in the case folder? It's now captured in the report.
+
+If they say **yes** (or "y", "delete it", "go ahead"), delete the `note` file from the case folder. If they say no or skip, leave it.
+
+## Step 8: Update the main README table
+
+Add the new case to the table in the repo root `README.md` (the "Phishing Investigations" table). Use the same format as existing rows:
+
+| Case | Summary | Date | Sample | Verdict |
+|---|---|---|---|---|
+| [New Case Name](./New-Case-Folder) | Short one-line summary of the lure and key finding. | YYYY-MM-DD | [sample-XXXX.eml](link-to-eml) | True Positive — Risk Level |
+
+- **Case**: link to the case folder (relative path from repo root)
+- **Summary**: one sentence, plain language, what the email pretends to be + the key technical finding
+- **Date**: the analysis date from the report (not the email date)
+- **Sample**: link to the `.eml` on GitHub (if from phishing_pot repo) or local filename
+- **Verdict**: exactly as stated in the report (e.g., "True Positive — Low Severity")
+
+Ask the user to confirm the row before writing, or show the proposed row and ask "Add this row to README.md?".
+
 ## Final check (do this before sending)
 
 - [ ] Every fact traces back to my notes or my answers
